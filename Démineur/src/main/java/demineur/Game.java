@@ -24,7 +24,7 @@ public class Game{
 	}
 
 	public int getMines() {
-		return mines;
+		return this.mines;
 	}
 
 	public void setMines(int mines) {

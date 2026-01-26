@@ -1,13 +1,26 @@
 package demineur;
 
+import java.io.File;
 import java.util.Scanner;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+import java.io.FileInputStream;
 
 public class DémineurTxt{
 
-     public static void main(String[] args) {
-        int width = 10;
-        int height = 10;
-        int mines = 10;
+     public static void main(String[] args) throws IOException {
+        String settingsPath = "gameSettings.properties";
+        Properties gameSettings = new Properties();
+        ClassLoader classloader = Thread.currentThread().getContextClassLoader();
+        InputStream is = classloader.getResourceAsStream(settingsPath);
+        gameSettings.load(is);
+
+        int width = Integer.decode(gameSettings.getProperty("width"));
+        int height = Integer.decode(gameSettings.getProperty("height"));
+        int mines = Integer.decode(gameSettings.getProperty("mines"));
+
+        int countResteMines = mines;
 
         int toEncover = (width * height) - mines;
 
@@ -23,7 +36,7 @@ public class DémineurTxt{
           while (toEncover > 0){
             Scanner sc = new Scanner(System.in);
 
-            System.out.println(String.format("%d/10 mines hidden",mines));
+            System.out.println(String.format("%d/%d mines hidden", countResteMines,mines));
             System.out.println(grid);
             System.out.println("action? [o/f]");
             String action = sc.nextLine();
@@ -38,6 +51,7 @@ public class DémineurTxt{
                     started = true;
                     grid.populate(grid.get(new Pair<Integer,Integer>(i,j)));
                   }
+                  System.out.println("openning a cell");
                   toEncover -= grid.get(new Pair<Integer,Integer>(i,j)).open();
                 }
                 break;
@@ -47,13 +61,15 @@ public class DémineurTxt{
                   int i = sc.nextInt();
                   System.out.println("vertical index?");
                   int j = sc.nextInt();
-                  mines += grid.get(new Pair<Integer,Integer>(i,j)).toggleFlag();
+                  countResteMines += grid.get(new Pair<Integer,Integer>(i,j)).toggleFlag();
                 }
                 break;
             default:
                 { System.out.println("chelou action: ["+action+"]");}
                 break;
             }
+            System.out.println("reste a cocher :" + toEncover);
+            System.out.println("reste mines :" + countResteMines);
           }
           System.out.println(grid);
           System.out.println("gagné!");

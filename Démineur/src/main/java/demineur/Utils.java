@@ -22,6 +22,7 @@ public class Utils{
         if (i != p.fst() || j != p.snd()){ neigh.add(new Pair<Integer,Integer>(i,j)); }
       }
     }
+    //System.out.println("neighbours : " + neigh);
     return neigh;
   }
 }

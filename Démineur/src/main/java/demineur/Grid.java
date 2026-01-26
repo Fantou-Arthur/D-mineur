@@ -10,8 +10,11 @@ public class Grid{
   private Game game;
 
   public Grid(Game g){
+    //System.out.println("initialization Grid");
     int n = g.getWidth();
     int m = g.getHeight();
+    //System.out.println("n :" + n);
+    //System.out.println("m :" + m);
 
     this.grid = new Cell[n][m];
     this.game = g;
@@ -73,6 +76,21 @@ public class Grid{
       point = Utils.decodePair(n,m,p);
       this.grid[point.fst()][point.snd()].setMine();
     }
+    /*
+    for(Cell[] line : this.grid){
+      for(Cell ca : line){
+        for(Pair<Integer, Integer> nei : Utils.neighbourhood(n, m, ca.getCoordinate())) {
+          ca.linkNeighbour(this.get(nei));
+        }
+        System.out.print(ca.getCoordinate() + " : ");
+        for(Cell cb :  ca.getNeighbors()){
+          System.out.print(cb.getCoordinate());
+        }
+        System.out.println();
+      }
+    }
+    */
+    System.out.println("end populating !");
   }
 
   @Override
