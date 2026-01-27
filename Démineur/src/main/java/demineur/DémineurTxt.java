@@ -43,10 +43,12 @@ public class DémineurTxt{
             switch (action) {
             case "o":
                 {
-                  System.out.println("horizontal index?");
+                  System.out.println("Saisissez la colonne");
                   int i = sc.nextInt();
-                  System.out.println("vertical index?");
+                  i = i-1;
+                  System.out.println("Saisissez la ligne");
                   int j = sc.nextInt();
+                  j = j-1;
                   if (! started){
                     started = true;
                     grid.populate(grid.get(new Pair<Integer,Integer>(i,j)));
