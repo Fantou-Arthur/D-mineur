@@ -1,0 +1,13 @@
+{
+  "5x5 (4 mines)" : [ {
+    "pseudo" : "Lucky Luck",
+    "time" : 15
+  }, {
+    "pseudo" : "Rantanplan",
+    "time" : 2026
+  } ],
+  "5x5 (3 mines)" : [ {
+    "pseudo" : "Shrek",
+    "time" : 87
+  } ]
+}

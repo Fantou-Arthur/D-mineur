@@ -83,6 +83,7 @@ public class DémineurTxt{
           System.out.println("Rentrez votre Pseudo");
           String pseudo = sc.nextLine();
           System.out.println("Pseudo: " + pseudo);
+          ScoreManager.saveScore(width, height, mines, pseudo, temps);
         } catch (Explode e) {
           System.out.println(grid);
           System.out.println("perdu!");
