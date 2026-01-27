@@ -1,7 +1,8 @@
 demineur\Cell.class
+demineur\Main.class
 demineur\Explode.class
 demineur\Game.class
-demineur\DémineurTxt.class
-demineur\Grid.class
 demineur\Utils.class
 demineur\Pair.class
+demineur\DémineurTxt.class
+demineur\Grid.class
