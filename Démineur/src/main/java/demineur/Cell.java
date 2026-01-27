@@ -50,19 +50,25 @@ public class Cell{
     }
 
     ///Méthode qui change le comportement de la partie en fonction de la nature de la cellule ouverte et compte le nombre de cellules ouvertes
-    public int open() throws Explode{
-        this.isOpen = true; //On modifie l'état de l'ouverture de la cellule à vrai...
-        int nb = 1; //... donc le nombre de cellules ouvertes est 1
-        if(this.isMine){ //Si la cellule est une mine
-            throw new Explode(); //On instancie l'exception Explode, qui va arrêter la partie
+    public int open() throws Explode {
+        if (this.isOpen) {
+            return 0;
+        }
+        this.isOpen = true;//On modifie l'état de l'ouverture de la cellule à vrai...
+        int nb = 1;//... donc le nombre de cellules ouvertes est 1
+        if (this.isMine) {//Si la cellule est une mine
+            throw new Explode();//On instancie l'exception Explode, qui va arrêter la partie
         }
 
-        for(Cell ca : this.listNeighbors){ //On parcourt chaque cellule parmi toutes les cellules voisines
-            if((!ca.isMined() && !ca.isOpen()) && !ca.isFlagged()){ //Si la cellule n'est pas minée, pas découverte et non marquée par un drapeau
-                nb += ca.open(); //On incrémente le nombre de cellules ouvertes
+        if (this.neighbouringMines() == 0) {
+            for (Cell ca : this.listNeighbors) {//On parcourt chaque cellule parmi toutes les cellules voisines
+                if (!ca.isMined() && !ca.isOpen() && !ca.isFlagged()) {//Si la cellule n'est pas minée, pas découverte et non marquée par un drapeau
+                    nb += ca.open();//On incrémente le nombre de cellules ouvertes
+                }
             }
         }
-        return nb; //On retourne le nombre de cellules ouvertes
+
+        return nb;//On retourne le nombre de cellules ouvertes
     }
 
     /// Méthode qui permet de mettre un drapeau sur une cellule

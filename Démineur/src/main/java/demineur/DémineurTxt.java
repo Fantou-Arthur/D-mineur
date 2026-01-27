@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 import java.io.FileInputStream;
+import demineur.ScoreManager;
 
 public class DémineurTxt{
 
@@ -30,6 +31,7 @@ public class DémineurTxt{
         g.setMines(mines);
 
         Grid grid = new Grid(g);
+        long Chrono = 0;
 
         /// Déroulé d'une partie de démineur
         try {
@@ -44,13 +46,16 @@ public class DémineurTxt{
             switch (action) { //Pour une action donnée
             case "o": //Si on ouvre une cellule
                 {
-                  System.out.println("horizontal index?"); //On demande l'indice de la ligne i
-                  int i = sc.nextInt(); //L'utilisateur renseigne l'indice et valide
-                  System.out.println("vertical index?"); //Pareil pour l'indice de la colonne j
+                  System.out.println("Saisissez la colonne");
+                  int i = sc.nextInt();
+                  i = i-1;
+                  System.out.println("Saisissez la ligne");
                   int j = sc.nextInt();
-                  if (! started){ //Quand on fait son choix
-                    started = true; //La partie est lancée
-                    grid.populate(grid.get(new Pair<Integer,Integer>(i,j))); //On remplit la grille
+                  j = j-1;
+                  if (! started){
+                      Chrono = System.currentTimeMillis();
+                      started = true;
+                      grid.populate(grid.get(new Pair<Integer,Integer>(i,j)));
                   }
                   System.out.println("openning a cell");
                   toEncover -= grid.get(new Pair<Integer,Integer>(i,j)).open(); //Le nombre de cellules à découvrir diminue
@@ -72,9 +77,16 @@ public class DémineurTxt{
             System.out.println("reste a cocher :" + toEncover); //On affiche le nombre de cellules restantes
             System.out.println("reste mines :" + countResteMines); //Pareil pour le nombre de mines
           }
-          System.out.println(grid); //Quand toutes les cellules ont été découvertes sans tomber sur une ligne
-          System.out.println("gagné!"); //On a gagné
-        } catch (Explode e) { //Si on est tombé sur une mine, la partie s'arrête et on a perdu
+          System.out.println(grid);
+          long Heure_de_fin = System.currentTimeMillis();
+          long temps = (Heure_de_fin - Chrono) / 1000;
+          System.out.println("gagné en " + temps + " secondes !");
+          Scanner sc = new Scanner(System.in);
+          System.out.println("Rentrez votre Pseudo");
+          String pseudo = sc.nextLine();
+          System.out.println("Pseudo: " + pseudo);
+          ScoreManager.saveScore(width, height, mines, pseudo, temps);
+        } catch (Explode e) {
           System.out.println(grid);
           System.out.println("perdu!");
         }
