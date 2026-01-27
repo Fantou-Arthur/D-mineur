@@ -38,37 +38,40 @@ public class Cell{
         this.listNeighbors.add(c);
     }
 
-
+    /// Méthode qui affiche le nombre de mines voisines à une cellule
     public int neighbouringMines(){
-        int rep = 0;
+        int rep = 0; //Initialisation de ce nombre
         //System.out.println(this.listNeighbors);
-        for (Cell c : this.listNeighbors) {
+        for (Cell c : this.listNeighbors) { //Parmi les cellules voisines
             //System.out.println(this.coordinate + " : " + Integer.toString(c.isMined()? 1 : 0));
-            rep += c.isMined()? 1 : 0;
+            rep += c.isMined()? 1 : 0; //Si elles sont minées, on ajoute 1 à chaque fois sinon le nombre est tel quel
         }
-        return rep;
+        return rep; //On retourne le nombre de mines voisines
     }
-    
+
+    ///Méthode qui change le comportement de la partie en fonction de la nature de la cellule ouverte et compte le nombre de cellules ouvertes
     public int open() throws Explode{
-        this.isOpen = true;
-        int nb = 1;
-        if(this.isMine){
-            throw new Explode();
+        this.isOpen = true; //On modifie l'état de l'ouverture de la cellule à vrai...
+        int nb = 1; //... donc le nombre de cellules ouvertes est 1
+        if(this.isMine){ //Si la cellule est une mine
+            throw new Explode(); //On instancie l'exception Explode, qui va arrêter la partie
         }
-        for(Cell ca : this.listNeighbors){
-            if((!ca.isMined() && !ca.isOpen()) && !ca.isFlagged()){
-                nb += ca.open();
+
+        for(Cell ca : this.listNeighbors){ //On parcourt chaque cellule parmi toutes les cellules voisines
+            if((!ca.isMined() && !ca.isOpen()) && !ca.isFlagged()){ //Si la cellule n'est pas minée, pas découverte et non marquée par un drapeau
+                nb += ca.open(); //On incrémente le nombre de cellules ouvertes
             }
         }
-        return nb;
+        return nb; //On retourne le nombre de cellules ouvertes
     }
 
+    /// Méthode qui permet de mettre un drapeau sur une cellule
     public int toggleFlag(){
-        this.isFlagged = !this.isFlagged;
-        if(this.isFlagged){
-            return -1;
+        this.isFlagged = !this.isFlagged; //On considère que la cellule a un drapeau
+        if(this.isFlagged){ //Si la cellule a un drapeau
+            return -1; //On enlève 1 au nombre de drapeaux qu'on peut encore mettre
         }
-        return 1;
+        return 1; //Sinon, le nombre de drapeaux restants reste inchangé
     }
     
     public boolean isOpen(){
@@ -89,17 +92,18 @@ public class Cell{
         }
     }
 
+    /// Afficher le comportement des cellules dans la grille
     @Override
     public String toString(){
-        if(isOpen){
-            if(isMine){
-                return "x";
+        if(isOpen){ //A l'ouverture d'une cellule
+            if(isMine){ //Si elle est minée
+                return "x"; //On la marque d'une croix
             }
-            return ""+Integer.toString(this.neighbouringMines());
+            return ""+Integer.toString(this.neighbouringMines()); //Sinon, on la marque avec le nombre de mines voisines
         }
-        if(isFlagged){
-            return "f";
+        if(isFlagged){ //Si elle est marquée d'un drapeau
+            return "f"; //On la marque avec f
         }
-        return "";
+        return ""; //La cellule est vide par défaut
     }
 }
