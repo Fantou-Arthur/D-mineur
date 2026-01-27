@@ -19,12 +19,14 @@ public class Grid{
     this.grid = new Cell[n][m];
     this.game = g;
 
+    //Ajouter des cellules dans la grille
     for(int i = 0; i < n; i++){
       for(int j = 0; j < m; j++){
         this.grid[i][j] = new Cell(new Pair<Integer,Integer>(i,j));
       }
     }
 
+    //Associer des cellules à des voisins dans la grille
     for(int i = 0; i < n; i++){
       for(int j = 0; j < m; j++){
         for (Pair<Integer,Integer> p : Utils.neighbourhood(n,m,new Pair<Integer,Integer>(i,j))){
@@ -39,42 +41,47 @@ public class Grid{
     return new Pair<Integer, Integer> (this.game.getWidth(), this.game.getHeight());
   }
 
+  //Récupérer les coordonnées des cellules
   public Cell get(Pair<Integer, Integer> p){
-    if (p.fst() < this.game.getWidth() && p.snd() < this.game.getHeight()){
-      return this.grid[p.fst()][p.snd()];
-    } else { return null; }
+    if (p.fst() < this.game.getWidth() && p.snd() < this.game.getHeight()){ //Si les cordonnées des cellules sont dans les limites de la grille
+      return this.grid[p.fst()][p.snd()]; //On les récupère
+    } else { return null; } //Sinon on renvoie null
   }
 
+  //Remplir la grille
   public void populate(Cell c){
     int n = this.game.getWidth();
     int m = this.game.getHeight();
     int k = this.game.getMines();
 
     Random random = new Random();
-    int code;
+    int code;// Représente une case de la grille
     Pair<Integer,Integer> point;
-    Set<Integer> mines = new HashSet<Integer>();
+    Set<Integer> mines = new HashSet<Integer>(); //Stocker les cordonnées des cellules considérées comme des mines par défaut
 
-    mines.add(Utils.encodePair(n,m,c.getCoordinate()));
-    for (Cell d : c.getNeighbors()){
-      mines.add(Utils.encodePair(n,m,d.getCoordinate()));  
+    mines.add(Utils.encodePair(n,m,c.getCoordinate())); //On récupère les coordonnées et on les met sous forme d'un nombre
+    for (Cell d : c.getNeighbors()){ //Pour chaque cellule voisine
+      mines.add(Utils.encodePair(n,m,d.getCoordinate())); //On les ajoute à l'ensemble des mines
     }
 
+    //Placer au hasard k "mines" dans la grille
     for (int i = 0; i< k; i++){
       do{
-        code = random.nextInt(n*m);
-      } while (mines.contains(code));
-      mines.add(code);
+        code = random.nextInt(n*m);//On prend un numéro de case au hasard
+      } while (mines.contains(code)); //Tant qu'on n'a pas un numéro pas encore tiré, on recommence
+      mines.add(code); //On ajoute le numéro pas encore tiré dans la liste
     }
 
+    //Retirer les "mines" de la liste
     mines.remove(Utils.encodePair(n,m,c.getCoordinate()));
     for (Cell d : c.getNeighbors()){
       mines.remove(Utils.encodePair(n,m,d.getCoordinate()));
     }
 
-    for (int p : mines ){
-      point = Utils.decodePair(n,m,p);
-      this.grid[point.fst()][point.snd()].setMine();
+    // On place les vraies mines dans la grille
+    for (int p : mines ){ // Pour chaque numéro défini dans mines
+      point = Utils.decodePair(n,m,p); //On donne son équivalent en coordonnées
+      this.grid[point.fst()][point.snd()].setMine(); //A ces cordonnées sont associées une mine
     }
     /*
     for(Cell[] line : this.grid){
@@ -93,6 +100,7 @@ public class Grid{
     System.out.println("end populating !");
   }
 
+  //Afficher la grille
   @Override
   public String toString(){
     String res = "";
