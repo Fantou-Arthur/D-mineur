@@ -48,18 +48,25 @@ public class Cell{
         }
         return rep;
     }
-    
-    public int open() throws Explode{
+
+    public int open() throws Explode {
+        if (this.isOpen) {
+            return 0;
+        }
         this.isOpen = true;
         int nb = 1;
-        if(this.isMine){
+        if (this.isMine) {
             throw new Explode();
         }
-        for(Cell ca : this.listNeighbors){
-            if((!ca.isMined() && !ca.isOpen()) && !ca.isFlagged()){
-                nb += ca.open();
+
+        if (this.neighbouringMines() == 0) {
+            for (Cell ca : this.listNeighbors) {
+                if (!ca.isMined() && !ca.isOpen() && !ca.isFlagged()) {
+                    nb += ca.open();
+                }
             }
         }
+
         return nb;
     }
 

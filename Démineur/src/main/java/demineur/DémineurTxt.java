@@ -30,6 +30,7 @@ public class DémineurTxt{
         g.setMines(mines);
 
         Grid grid = new Grid(g);
+        long Chrono = 0;
 
         try {
           boolean started = false;
@@ -43,13 +44,16 @@ public class DémineurTxt{
             switch (action) {
             case "o":
                 {
-                  System.out.println("horizontal index?");
+                  System.out.println("Saisissez la colonne");
                   int i = sc.nextInt();
-                  System.out.println("vertical index?");
+                  i = i-1;
+                  System.out.println("Saisissez la ligne");
                   int j = sc.nextInt();
+                  j = j-1;
                   if (! started){
-                    started = true;
-                    grid.populate(grid.get(new Pair<Integer,Integer>(i,j)));
+                      Chrono = System.currentTimeMillis();
+                      started = true;
+                      grid.populate(grid.get(new Pair<Integer,Integer>(i,j)));
                   }
                   System.out.println("openning a cell");
                   toEncover -= grid.get(new Pair<Integer,Integer>(i,j)).open();
@@ -72,7 +76,14 @@ public class DémineurTxt{
             System.out.println("reste mines :" + countResteMines);
           }
           System.out.println(grid);
-          System.out.println("gagné!");
+          long Heure_de_fin = System.currentTimeMillis();
+          long temps = (Heure_de_fin - Chrono) / 1000;
+          System.out.println("gagné en " + temps + " secondes !");
+          Scanner sc = new Scanner(System.in);
+          System.out.println("Rentrez votre Pseudo");
+          String pseudo = sc.nextLine();
+          System.out.println("Pseudo: " + pseudo);
+          ScoreManager.saveScore(width, height, mines, pseudo, temps);
         } catch (Explode e) {
           System.out.println(grid);
           System.out.println("perdu!");
